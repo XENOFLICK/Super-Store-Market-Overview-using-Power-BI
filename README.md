@@ -1,50 +1,45 @@
+# Superstore Sales & Profitability Overview (Power BI)
+
 ## Project Overview
-This repository contains an interactive **Power BI** report (`.pbix`) designed to analyze and visualize [insert subject, e.g., retail sales, customer churn, operational KPIs]. The dashboard provides actionable insights through dynamic filtering, custom KPI cards, and trend visualizations to support data-driven decision-making.
+This project presents an interactive executive dashboard built in **Microsoft Power BI** to analyze retail sales, profitability, shipping efficiency, and customer segment performance using the Superstore dataset. The report provides high-level KPIs alongside multi-dimensional breakdowns to identify revenue drivers, high-performing regions, and loss-making sub-categories.
 
 ---
 
-## Objectives & Key Questions Answered
-* **Trend Analysis:** How have [Key Metric, e.g., revenue/orders] performed over time?
-* **Category Breakdown:** Which [segments, products, or regions] drive the highest performance?
-* **Comparison & Variance:** How do actual figures compare against targets or previous periods?
+## Key Objectives
+- **Executive Tracking:** Monitor overall business health through top-level KPIs (Sales, Profit, Profit Margin, Delivery Time, and Order Volume).
+- **Trend Analysis:** Evaluate year-over-year growth across revenue and net profit.
+- **Customer & Logistics Insights:** Understand revenue distribution across customer segments and shipping modes.
+- **Regional & Product Performance:** Pinpoint top-performing states and identify sub-categories generating negative profit.
+
+---
+
+## Key Metrics & KPIs
+- **Total Sales:** $2M
+- **Total Profit:** $286K
+- **Average Delivery Days:** 4.0 Days
+- **Profit Margin:** 12.5%
+- **Total Orders:** 5K
+
+---
+
+## Dashboard Visuals & Insights
+1. **Sales and Profit Trend (by Year):** A combo chart tracking annual sales volume (columns) alongside profit trajectory (line) from 2014 to 2017, highlighting steady upward growth.
+2. **Total Sales by Segment:** A donut chart illustrating revenue share across **Consumer (50.56%)**, **Corporate (30.74%)**, and **Home Office (18.7%)**.
+3. **Sales and Profit Margin by State:** A horizontal clustered bar chart comparing state-level revenue against profit margins, led by California and New York.
+4. **Total Profit by Sub-Category:** A horizontal bar chart ranking product sub-categories by profitability, spotlighting top earners (e.g., Copiers, Phones, Accessories) as well as negative-profit categories (e.g., Tables) for margin optimization.
+5. **Total Sales by Ship Mode:** A column chart breaking down order revenue by delivery tier (**Standard Class**, **Second Class**, **First Class**, and **Same Day**), showing Standard Class as the primary shipping choice.
+6. **Interactive Filtering:** Includes Year slicers (`Order Date. Year`) at the top for dynamic time-period filtering across all visuals.
 
 ---
 
 ## Tools & Technologies
-* **Data Visualization:** Microsoft Power BI Desktop
-* **Data Transformation & Modeling:** Power Query (M), DAX (Data Analysis Expressions)
-* **Data Source:** [Insert source, e.g., Excel, CSV, SQL Server, Kaggle Dataset]
-* **Design:** Custom JSON Theme (`Fluent2` base theme)
-
----
-
-## Dashboard Architecture & Visuals
-The report consists of **1 main analytical page** featuring **12 interactive visuals**, including:
-* **KPI Cards:** High-level summary metrics (e.g., Total Revenue, YoY Growth, Profit Margin).
-* **Trend Charts:** Time-series line/area charts tracking performance across months/quarters.
-* **Categorical Breakdowns:** Bar/column charts comparing performance across [Categories/Regions].
-* **Interactive Slicers:** Dynamic filters for [Date, Region, Category] allowing users to slice the data on the fly.
-
----
-
-## Data Modeling & DAX Highlights
-* **Data Cleaning:** Handled missing values, standardized data types, and created calculated columns in Power Query.
-* **Data Model:** Structured using a [Star Schema / Snowflake Schema] connecting fact tables with dimension tables.
-* **Key DAX Measures:**
-  * `Total [Metric]` = `SUM(Table[Column])`
-  * `YoY Growth %` = `[Insert key formula logic if applicable]`
-
----
-
-## Key Insights & Findings
-* **[Insight 1]:** [e.g., Q4 consistently accounts for 35% of annual revenue, driven primarily by Category X.]
-* **[Insight 2]:** [e.g., Region Y shows the highest profit margin despite lower overall volume.]
-* **[Insight 3]:** [e.g., Customer segment Z experienced a 15% drop in retention after Month 6.]
+- **Microsoft Power BI Desktop:** Data modeling, DAX measures, and interactive report design.
+- **Power Query:** Data cleaning, transformation, and feature engineering (e.g., calculating `Delivery Days`).
+- **DAX (Data Analysis Expressions):** Custom measures organized in a dedicated `_Measures` table (`Total Sales`, `Total Profit`, `Profit Margin`, `Total Orders`, `Avg Delivery Days`).
 
 ---
 
 ## How to Use
-1. Clone this repository or download the `.pbix` file directly.
-2. Open the file using **Microsoft Power BI Desktop** (free to download from the Microsoft Store).
-3. Use the slicers at the top/side of the report to filter metrics dynamically.
-4. *(Optional)* Click **Transform Data** to inspect the Power Query steps and data model relationships.
+1. Download the `.pbix` file from this repository.
+2. Open the file in **Power BI Desktop**.
+3. Use the **Order Date (Year)** slicers at the top or click any data point on the charts to cross-filter the dashboard dynamically.
